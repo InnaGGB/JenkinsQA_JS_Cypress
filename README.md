@@ -1,55 +1,84 @@
-# JenkinsQA_JS_06
+# JenkinsQA — Cypress E2E Test Suite
 
+End-to-end UI test suite for the [Jenkins](https://www.jenkins.io/) web application, built with **Cypress 12** and **JavaScript** as part of the RedRover School QA Automation course.
 
-**How to start working in our project?**
+## Stack
 
-1. Clone repository to your machine.
+| Tool | Purpose |
+|------|---------|
+| [Cypress 12](https://www.cypress.io/) | E2E test framework |
+| [cypress-real-events](https://github.com/dmtrKovalenko/cypress-real-events) | Native browser event simulation (hover, drag) |
+| JavaScript (ES6+) | Test language |
+| JUnit Reporter | XML reports for CI integration |
+| GitHub Actions | CI pipeline (`.github/workflows`) |
 
-2. Navigate to project root folder.
+## Project structure
 
-3. Run command ```npm ci``` in terminal VScode.
+```
+cypress/
+├── e2e/          # 170+ spec files grouped by feature
+├── fixtures/     # Test data (JSON)
+└── support/      # Custom commands and global hooks
+```
 
-4. Copy and paste the file ```cypress.env.json.example``` to project root folder. Сhange the file name to ```cypress.env.json```. Put your own credentials for login in json file.
+## Coverage highlights
 
-5. After, execute ```npx cypress open```  to run tests.
+Tests cover core Jenkins UI flows across multiple feature areas:
 
-**Project Coding Convention**
+- **Navigation** — breadcrumbs, dropdown menus, dashboard links
+- **Job management** — create/configure Freestyle, Pipeline, Multibranch Pipeline, Folder
+- **Build history** — sorting, filtering, deleting builds
+- **User flows** — admin dropdown, My Views, notifications, search
+- **Descriptions** — add/edit descriptions across different entity types
 
-Naming conventions:
-We shall use Camelcase for naming conventions: ```camelCase```
+## Key techniques used
 
-Spec names:
-student should create the spec containing the name of the userstory (US): ```header.cy.js``` 
+- `beforeEach` / `afterEach` hooks for state setup and cleanup
+- Fixtures for test data separation
+- `cy.intercept()` for network request handling
+- `cypress-real-events` for hover and native browser interactions
+- Parameterised tests via `forEach` over fixture arrays
+- Environment variables via `cypress.env.json` (not committed)
+- JUnit XML reports for CI integration
 
+## Getting started
 
-**Spec structure:**
+**Prerequisites:** Node.js 16+, a running Jenkins instance (local or Docker)
 
-- Each block ```describe``` should contain the name of spec file
-- Each test (```it```) should contain name of test case (```AT```) 
+```bash
+# Install dependencies
+npm ci
 
-example:
-describe('Header', () => {
+# Copy and configure environment file
+cp cypress.env.json.example cypress.env.json
+# Edit cypress.env.json with your Jenkins credentials and port
 
-    it('Verify logo jenkins is visible on the header', function () {
-        ...
-    })
+# Open Cypress Test Runner
+npx cypress open
 
-    it('Verify logo jenkins is clickable and redirects to homePage', function () {
-        ...
-    })
-})
+# Run all tests headlessly
+npx cypress run
+```
 
-**Attention!**
+### Jenkins via Docker (quickest setup)
 
-Students are not allowed to install any libraries, plugins, etc. to avoid changing configuration files. 
+```bash
+docker run -p 8080:8080 jenkins/jenkins:lts
+```
 
-**!!Do not push changed files as:**
+Then set `local.port` to `8080` in `cypress.env.json`.
 
-```package.json```
-```package.lock.json```
-```cypress.config.js```
-```e2e.js```
-```ci.yml```
-```cancel.yml```
-```globalHooks.js```
-```cleanData.js```
+## Environment configuration
+
+```json
+{
+  "local.admin.username": "your-username",
+  "local.admin.password": "your-password-hash",
+  "local.port": 8080
+}
+```
+
+## Author
+
+[Inna Shkhagosheva](https://github.com/InnaGGB) — QA Engineer  
+Course: RedRover School · QA Automation (JavaScript + Cypress)
